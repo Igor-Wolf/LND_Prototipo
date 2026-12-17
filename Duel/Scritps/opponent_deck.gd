@@ -8,7 +8,7 @@ class_name Deck2 extends Node2D
 var opponent_deck = ["Knight", "Archer", "Knight", "Demon", "Soldier", "Soldier", "Soldier"]
 var card_database_reference
 
-const CARD_SCENE_PATH = "res://Scenes/enemyCard.tscn"
+const CARD_SCENE_PATH = "res://Duel/Scenes/enemyCard.tscn"
 const CARD_DRAW_SPEED = 0.2
 const STARTING_HAND_SIZE = 5
 

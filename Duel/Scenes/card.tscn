@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://bao6qsv2rq2x1"]
 
-[ext_resource type="Script" uid="uid://dghomxgu3ft47" path="res://card.gd" id="1_rjlel"]
+[ext_resource type="Script" uid="uid://dghomxgu3ft47" path="res://Duel/Scritps/card.gd" id="1_rjlel"]
 [ext_resource type="Texture2D" uid="uid://cf18lsyi23b1l" path="res://Assets/CardImages/Knight.jpeg" id="2_brehn"]
 [ext_resource type="Texture2D" uid="uid://ubtmrmwcpwv5" path="res://Assets/Card_Game_Frames/01_HandPainted_Fantasy/handpainted_card_back_infernal.png" id="2_eumee"]
 [ext_resource type="Texture2D" uid="uid://dkm72xddy2gos" path="res://Assets/Card_Game_Frames/01_HandPainted_Fantasy/handpainted_common_frame_transparent.png" id="3_eumee"]
 [ext_resource type="Texture2D" uid="uid://cl8rewc1x5yw7" path="res://Assets/Icons/Life.png" id="4_xnv4g"]
 [ext_resource type="Texture2D" uid="uid://eluv3gs6qx5w" path="res://Assets/Icons/Mana.png" id="5_u5wvb"]
 [ext_resource type="Texture2D" uid="uid://c7fcvkk7hy20k" path="res://Assets/Icons/Attack2.png" id="6_mm04k"]
-[ext_resource type="Script" uid="uid://b5n0j7kldujy6" path="res://description_text_label.gd" id="8_mm04k"]
-[ext_resource type="Script" uid="uid://cunesp2gp6ilk" path="res://curved_rich_text.gd" id="8_u5wvb"]
+[ext_resource type="Script" uid="uid://b5n0j7kldujy6" path="res://Duel/Scritps/description_text_label.gd" id="8_mm04k"]
+[ext_resource type="Script" uid="uid://cunesp2gp6ilk" path="res://Duel/Scritps/curved_rich_text.gd" id="8_u5wvb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1iice"]
 size = Vector2(177, 256)

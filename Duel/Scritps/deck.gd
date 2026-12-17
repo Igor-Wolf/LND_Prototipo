@@ -9,7 +9,7 @@ var player_deck = ["Knight", "Archer", "Knight", "Demon", "Soldier", "Soldier", 
 var card_database_reference
 var drawn_card_this_turn = false
 
-const CARD_SCENE_PATH = "res://Scenes/card.tscn"
+const CARD_SCENE_PATH = "res://Duel/Scenes/card.tscn"
 const CARD_DRAW_SPEED = 0.2
 const STARTING_HAND_SIZE = 5
 

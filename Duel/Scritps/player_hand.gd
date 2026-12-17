@@ -1,8 +1,8 @@
-extends Node2D
+class_name  PlayerHand extends Node2D
 
-const CARD_WIDTH = 160
-const HAND_Y_POSITION = 955
-const DEFAULT_CARD_MOVE_SPEED = 0.1
+const CARD_WIDTH  = 160
+const HAND_Y_POSITION : int = 955
+const DEFAULT_CARD_MOVE_SPEED : float = 0.1
 
 var player_hand: Array[Card] = []
 var center_screen_x: float = 0.0
