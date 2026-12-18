@@ -49,7 +49,7 @@ func card_clicked(card: CardBase) -> void:
 			return
 			
 		if _battle_manager.opponent_cards_on_battlefield.size() == 0:
-			_battle_manager.direct_attack(card, "Player")
+			_battle_manager.direct_attack(card, CardBase.Side.PLAYER)
 		else:
 			select_card_for_battle(card)
 	else:

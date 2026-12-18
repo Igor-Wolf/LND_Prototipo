@@ -6,8 +6,6 @@ const TORNADO_DAMAGE = 1
 const ABILITY_TRIGGER_EVENT = "card_placed"
 
 
-
-
 func trigger_ability(battle_manager_reference, card_with_ability, input_manager_reference , trigger_event) -> void:
 	
 	if ABILITY_TRIGGER_EVENT != trigger_event:
@@ -19,16 +17,18 @@ func trigger_ability(battle_manager_reference, card_with_ability, input_manager_
 	var cards_to_destroy = []
 	for card in battle_manager_reference.opponent_cards_on_battlefield:
 		card.health = max(0, card.health - TORNADO_DAMAGE)
-		card.get_node("Health").text = str(card.health)
+		var health_node = card.get_node_or_null("Health")
+		if health_node:
+			health_node.text = str(card.health)
 		if card.health == 0:
 			cards_to_destroy.append(card)
 	await battle_manager_reference.wait(1)
 
 	if cards_to_destroy.size() > 0:
 		for card in cards_to_destroy:
-			battle_manager_reference.destroy_card(card, "Opponent")
+			battle_manager_reference.destroy_card(card, CardBase.Side.OPPONENT)
 
-	battle_manager_reference.destroy_card(card_with_ability, "Player")
+	battle_manager_reference.destroy_card(card_with_ability, CardBase.Side.PLAYER)
 	await battle_manager_reference.wait(1)
 	battle_manager_reference.enable_end_turn_button(true)
 	input_manager_reference.inputs_disabled = false

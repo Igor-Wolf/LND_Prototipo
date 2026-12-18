@@ -2,6 +2,8 @@ class_name DeckBase extends Node2D
 
 @onready var card_manager: CardManager = %cardManager
 
+var side: CardBase.Side = CardBase.Side.PLAYER
+
 # Referências que cada filha deve preencher (ou definir via @export no inspetor)
 var hand: HandBase = null
 var deck_visual: Node2D = null
@@ -58,6 +60,8 @@ func draw_card() -> void:
 
 	var card_scene : PackedScene = load(card_scene_path)
 	var new_card : CardBase = card_scene.instantiate()
+	
+	new_card.side = side
 
 	# --- Textura ---
 	var texture_rect = new_card.get_node_or_null("Control/TextureRect")

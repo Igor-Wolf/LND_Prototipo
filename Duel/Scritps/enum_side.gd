@@ -1,0 +1,1 @@
+enum Side { PLAYER, OPPONENT }

@@ -1,5 +1,9 @@
 class_name CardBase extends Node2D
 
+enum Side { PLAYER, OPPONENT }
+
+var side: CardBase.Side = CardBase.Side.PLAYER
+
 # Propriedades compartilhadas por jogador e oponente
 var starting_position: Vector2 = Vector2.ZERO
 var card_slot_card_is_in: Node2D = null
