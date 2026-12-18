@@ -1,35 +1,35 @@
-extends Node
+class_name  BattleManager extends Node
 
-const SMALL_CARD_SCALE = 0.6
-const CARD_MOVE_SPEED = 0.2
-const STARTING_HEALTH = 10
-const BATTLE_POS_OFFSET = 25
+const SMALL_CARD_SCALE : float = 0.6
+const CARD_MOVE_SPEED : float = 0.2
+const STARTING_HEALTH : int = 10
+const BATTLE_POS_OFFSET : int = 25
 
 
-@onready var end_turn_button = %EndTurnButton
-@onready var opponent_Deck = %Deck2
-@onready var battle_timer = %BattleTimer
-@onready var opp_hand = %EnemyHand
-@onready var player_deck = %Deck
-@onready var card_manager = %cardManager
-@onready var input_manager = %InputManager
+@onready var end_turn_button : Button = %EndTurnButton
+@onready var opponent_Deck : OpponentDeck = %Deck2
+@onready var battle_timer : Timer = %BattleTimer
+@onready var opp_hand: Opponent_hand = %EnemyHand
+@onready var player_deck: PlayerDeck = %Deck
+@onready var card_manager : CardManager = %cardManager
+@onready var input_manager : Input_Manager = %InputManager
 
-@onready var player_health_text = %PlayerHealth
-@onready var opponent_health_text = %OpponentHealth
+@onready var player_health_text : RichTextLabel = %PlayerHealth
+@onready var opponent_health_text : RichTextLabel = %OpponentHealth
 
-@onready var player_discard = %PlayerDiscard
-@onready var opponent_discard = %OpponentDiscard
+@onready var player_discard : Node2D = %PlayerDiscard
+@onready var opponent_discard : Node2D = %OpponentDiscard
 
 var empty_monster_cards_slots = []
 var opponent_cards_on_battlefield = []
 var player_cards_on_battlefield = []
 var player_cards_that_attacked_this_turn = []
-var player_heath
-var opponent_health
-var is_opponents_turn = false
+var player_heath : int
+var opponent_health : int
+var is_opponents_turn: bool = false
 
 # Called when the node enters the scene tree for the first time.
-func _ready():
+func _ready() -> void:
 	battle_timer.one_shot = true
 	battle_timer.wait_time = 1.0
 	
@@ -47,7 +47,7 @@ func _ready():
 
 
 
-func direct_damage(damage):
+func direct_damage(damage: int) -> void:
 	opponent_health = max(0, opponent_health - damage)
 	opponent_health_text.text = str(opponent_health)
 	
@@ -63,7 +63,7 @@ func _on_end_turn_button_pressed() -> void:
 	opponent_turn()
 
 
-func opponent_turn():
+func opponent_turn() -> void:
 	end_turn_button.disabled = true
 	end_turn_button.visible = false
 	
@@ -103,11 +103,11 @@ func attack(attacking_card, defending_card, attacker) -> void:
 		player_cards_that_attacked_this_turn.append(attacking_card)
 	
 	attacking_card.z_index = 5
-	var new_pos = Vector2(defending_card.position.x, defending_card.position.y + BATTLE_POS_OFFSET )
-	var tween = get_tree().create_tween()
+	var new_pos : Vector2 = Vector2(defending_card.position.x, defending_card.position.y + BATTLE_POS_OFFSET )
+	var tween : Tween = get_tree().create_tween()
 	tween.tween_property(attacking_card, "position", new_pos, CARD_MOVE_SPEED)
 	await wait(0.15)
-	var tween2 = get_tree().create_tween()
+	var tween2 : Tween = get_tree().create_tween()
 	tween2.tween_property(attacking_card, "position", attacking_card.card_slot_card_is_in.position, CARD_MOVE_SPEED)
 	
 	# Card damage
@@ -120,7 +120,7 @@ func attack(attacking_card, defending_card, attacker) -> void:
 	await wait(1.0)
 	attacking_card.z_index=0
 	
-	var card_was_destroyed = false
+	var card_was_destroyed : bool= false
 	
 	
 	if attacking_card.health == 0:
@@ -205,7 +205,7 @@ func direct_attack(card , attacker) -> void:
 		enable_end_turn_button(true)
 		
 	
-func enemy_card_selected(defending_card):
+func enemy_card_selected(defending_card) ->void:
 	var attacking_card = card_manager.selected_monster
 	if attacking_card:
 		if defending_card in opponent_cards_on_battlefield:
@@ -229,7 +229,7 @@ func try_play_card_highest_attack() -> void:
 		if card.attack > card_with_highest_atk.attack:
 			card_with_highest_atk = card
 	# Animate card to position
-	var tween = get_tree().create_tween()
+	var tween : Tween = get_tree().create_tween()
 	tween.tween_property(card_with_highest_atk, "position", random_empty_monster_card_slot.position, CARD_MOVE_SPEED)
 	var tween2 = get_tree().create_tween()
 	tween2.tween_property(card_with_highest_atk, "scale", Vector2(SMALL_CARD_SCALE,SMALL_CARD_SCALE), CARD_MOVE_SPEED)
@@ -253,7 +253,7 @@ func end_opponent_turn() -> void:
 	
 
 
-func wait(wait_time) -> void:
+func wait(wait_time : float) -> void:
 	# Wait one second to opponent plays
 	battle_timer.wait_time = wait_time
 	battle_timer.start()
@@ -261,7 +261,7 @@ func wait(wait_time) -> void:
 	
 	
 
-func enable_end_turn_button(is_enabled):
+func enable_end_turn_button(is_enabled: bool) -> void:
 	if is_enabled:
 		end_turn_button.disabled = false
 		end_turn_button.visible = true

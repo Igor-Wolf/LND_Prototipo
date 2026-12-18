@@ -1,4 +1,4 @@
-
+class_name CardManager
 extends Node2D
 
 const COLLISION_MASK_CARD = 1
@@ -78,7 +78,7 @@ func select_card_for_battle(card) -> void:
 
 # DRAG AND DROP
 
-func start_drag(card):
+func start_drag(card)-> void:
 	card_being_dragged = card
 
 	highlight_card(card, false)

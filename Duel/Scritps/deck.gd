@@ -1,28 +1,28 @@
-class_name Deck extends Node2D
+class_name PlayerDeck extends Node2D
 
-@onready var _cardManager = %cardManager
-@onready var _player_hand = %PlayerHand
-@onready var _deck = %Deck
+@onready var _cardManager : CardManager = %cardManager
+@onready var _player_hand : PlayerHand = %PlayerHand
+@onready var _deck : PlayerDeck = %Deck
 
 
-var player_deck = ["Knight", "Archer", "Knight", "Demon", "Soldier", "Soldier", "Soldier", "Tornado"]
-var card_database_reference
-var drawn_card_this_turn = false
+var player_deck : Array[String] = ["Knight", "Archer", "Knight", "Demon", "Soldier", "Soldier", "Soldier", "Tornado"]
+var card_database_reference : Script
+var drawn_card_this_turn : bool = false
 
-const CARD_SCENE_PATH = "res://Duel/Scenes/card.tscn"
-const CARD_DRAW_SPEED = 0.2
-const STARTING_HAND_SIZE = 5
+const CARD_SCENE_PATH : String = "res://Duel/Scenes/card.tscn"
+const CARD_DRAW_SPEED : float = 0.2
+const STARTING_HAND_SIZE : int = 5
 
 
 
 # Called when the node enters the scene tree for the first time.
-func _ready():
+func _ready() -> void:
 	player_deck.shuffle()
 	_deck.get_node("RichTextLabel").set_deferred("text", str(player_deck.size()))
 	
 	card_database_reference = preload("res://card_database.gd")
 	
-	for i in range(STARTING_HAND_SIZE):
+	for i: int in range(STARTING_HAND_SIZE):
 		draw_card()
 		drawn_card_this_turn = false
 	drawn_card_this_turn = true
@@ -30,11 +30,11 @@ func _ready():
 
 
 
-func draw_card():
+func draw_card() -> void:
 	if drawn_card_this_turn:
 		return
 	drawn_card_this_turn = true
-	var card_drawn_name = player_deck[0]
+	var card_drawn_name : String = player_deck[0]
 	player_deck.erase(card_drawn_name)
 	_deck.get_node("RichTextLabel").set_deferred("text", str(player_deck.size()))
 	
@@ -45,9 +45,9 @@ func draw_card():
 
 	
 	
-	var card_scene = preload(CARD_SCENE_PATH)
+	var card_scene : PackedScene = preload(CARD_SCENE_PATH)
 	var new_card : Card= card_scene.instantiate()
-	var card_image_path = "res://Assets/CardImages/" +card_drawn_name+ ".jpeg"
+	var card_image_path : String = "res://Assets/CardImages/" +card_drawn_name+ ".jpeg"
 	new_card.get_node("Control/TextureRect").texture = load(card_image_path)
 	new_card.card_type = card_database_reference.CARDS[card_drawn_name][2]
 	
@@ -60,7 +60,7 @@ func draw_card():
 		new_card.get_node("Attack").visible = false
 		new_card.get_node("Health").visible = false
 		
-	var new_card_ability_script_path = card_database_reference.CARDS[card_drawn_name][3]
+	var new_card_ability_script_path : Variant = card_database_reference.CARDS[card_drawn_name][3]
 	if new_card_ability_script_path:
 		new_card.ability_script = load(new_card_ability_script_path).new()
 		new_card.get_node("Ability").text = card_database_reference.CARDS[card_drawn_name][4]

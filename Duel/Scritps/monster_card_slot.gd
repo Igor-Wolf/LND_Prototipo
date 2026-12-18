@@ -1,6 +1,4 @@
-extends Node2D
+class_name MonsterCardSlot extends Node2D
 
-
-
-var card_in_slot = false
-var card_slot_type = "Monster"
+var card_in_slot : bool = false
+var card_slot_type : String = "Monster"

@@ -1,4 +1,4 @@
-
+class_name CardDatabase
 
 const CARDS ={# Attack, Health, Card Type, ability text, Ability script
 	
