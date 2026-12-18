@@ -1,5 +1,7 @@
 class_name BattleManager extends Node
 
+@onready var opponent_behavior: OpponentBehavior = %OpponentBehavior
+
 const SMALL_CARD_SCALE : float = 0.6
 const CARD_MOVE_SPEED : float = 0.2
 const STARTING_HEALTH : int = 10
@@ -40,7 +42,50 @@ func _ready() -> void:
 	
 	player_health_text.text = str(player_health)
 	opponent_health_text.text = str(opponent_health)
+	
+	EventBus.inputs_changed.connect(_on_inputs_changed)
+	EventBus.end_turn_button_changed.connect(_on_end_turn_button_changed)
+	EventBus.direct_damage_to_hero.connect(_on_direct_damage_to_hero)
+	EventBus.field_damage_requested.connect(_on_field_damage_requested)
+	EventBus.destroy_card_requested.connect(_on_destroy_card_requested)
+	EventBus.remove_attacked_mark.connect(_on_remove_attacked_mark)
+func _on_inputs_changed(disabled: bool) -> void:
+	input_manager.inputs_disabled = disabled
 
+func _on_end_turn_button_changed(enabled: bool) -> void:
+	enable_end_turn_button(enabled)
+
+func _on_direct_damage_to_hero(amount: int, target_side) -> void:
+	if target_side == CardBase.Side.PLAYER:
+		player_health = max(0, player_health - amount)
+		player_health_text.text = str(player_health)
+	else:
+		opponent_health = max(0, opponent_health - amount)
+		opponent_health_text.text = str(opponent_health)
+
+func _on_field_damage_requested(amount: int, target_side, source_card, destroy_source: bool) -> void:
+	var cards_on_field = _get_cards_on_battlefield(target_side)
+	var cards_to_destroy = []
+	for card in cards_on_field:
+		card.health = max(0, card.health - amount)
+		var health_node = card.get_node_or_null("Health")
+		if health_node:
+			health_node.text = str(card.health)
+		if card.health == 0:
+			cards_to_destroy.append(card)
+	
+	for card in cards_to_destroy:
+		destroy_card(card, target_side)
+	
+	if destroy_source and source_card:
+		destroy_card(source_card, source_card.side)
+
+func _on_destroy_card_requested(card, side) -> void:
+	destroy_card(card, side)
+
+func _on_remove_attacked_mark(card) -> void:
+	if card in player_cards_that_attacked_this_turn:
+		player_cards_that_attacked_this_turn.erase(card)
 func direct_damage(damage: int) -> void:
 	opponent_health = max(0, opponent_health - damage)
 	opponent_health_text.text = str(opponent_health)
@@ -55,30 +100,8 @@ func _on_end_turn_button_pressed() -> void:
 	opponent_turn()
 
 func opponent_turn() -> void:
-	end_turn_button.disabled = true
-	end_turn_button.visible = false
+	await opponent_behavior.play_turn(self)
 	
-	battle_timer.start()
-	await battle_timer.timeout
-	
-	if opponent_deck.internal_deck.size() != 0:
-		opponent_deck.draw_card()
-		battle_timer.start()
-		await battle_timer.timeout
-	
-	if empty_monster_cards_slots.size() != 0:
-		await try_play_card_highest_attack()
-	
-	if opponent_cards_on_battlefield.size() != 0:
-		var enemy_cards_to_attack = opponent_cards_on_battlefield.duplicate()
-		for card in enemy_cards_to_attack:
-			if player_cards_on_battlefield.size() != 0:
-				var card_to_attack = player_cards_on_battlefield.pick_random()
-				attack(card, card_to_attack, CardBase.Side.OPPONENT)
-			else:
-				await direct_attack(card, CardBase.Side.OPPONENT)
-	end_opponent_turn()
-
 func attack(attacking_card: CardBase, defending_card: CardBase, attacker_side: CardBase.Side) -> void:
 	if attacker_side == CardBase.Side.PLAYER:
 		input_manager.inputs_disabled = true
@@ -122,7 +145,7 @@ func attack(attacking_card: CardBase, defending_card: CardBase, attacker_side: C
 		await wait(1.0)
 	if attacker_side == CardBase.Side.PLAYER:
 		if attacking_card.ability_script:
-			await attacking_card.ability_script.trigger_ability(self, attacking_card, input_manager, "after_attack")
+			await attacking_card.ability_script.trigger_ability(attacking_card, "after_attack")
 		input_manager.inputs_disabled = false
 		enable_end_turn_button(true)
 
@@ -142,11 +165,14 @@ func destroy_card(card: CardBase, owner_side: CardBase.Side) -> void:
 			if slot_coll:
 				slot_coll.disabled = false
 	
-	card.card_slot_card_is_in.card_in_slot = false
+	# CORREÇÃO: verifica se card_slot_card_is_in existe antes de acessar .card_in_slot
+	if card.card_slot_card_is_in:
+		card.card_slot_card_is_in.card_in_slot = false
 	card.card_slot_card_is_in = null
+	
 	var tween = get_tree().create_tween()
 	tween.tween_property(card, "position", new_pos, CARD_MOVE_SPEED)
-
+	
 func direct_attack(card: CardBase, attacker_side: CardBase.Side) -> void:
 	var new_pos_y
 	if attacker_side == CardBase.Side.OPPONENT:
@@ -183,7 +209,7 @@ func direct_attack(card: CardBase, attacker_side: CardBase.Side) -> void:
 	
 	if attacker_side == CardBase.Side.PLAYER:
 		if card.ability_script:
-			await card.ability_script.trigger_ability(self, card, input_manager, "after_attack")
+			await card.ability_script.trigger_ability(card, "after_attack")
 		input_manager.inputs_disabled = false
 		enable_end_turn_button(true)
 

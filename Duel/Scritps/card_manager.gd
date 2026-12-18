@@ -103,7 +103,7 @@ func finish_drag():
 					played_monster_card_this_turn = true
 				
 				if card_being_dragged.ability_script:
-					card_being_dragged.ability_script.trigger_ability(_battle_manager, card_being_dragged, _inputManager, "card_placed")
+					card_being_dragged.ability_script.trigger_ability(card_being_dragged, "card_placed")
 				card_being_dragged = null
 				return
 		_player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
