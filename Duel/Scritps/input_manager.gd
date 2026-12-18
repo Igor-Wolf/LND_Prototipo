@@ -10,7 +10,7 @@ const COLLISION_MASK_OPPONENT_CARD : int = 8
 
 @onready var _card_manager_reference : CardManager= %cardManager
 @onready var deck_reference : PlayerDeck = %Deck
-@onready var _battle_manager : BattleManager = %Battlemanager
+@onready var _battle_manager : BattleManager = %BattleManager
 
 var inputs_disabled : bool = false
 

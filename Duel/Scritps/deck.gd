@@ -1,79 +1,13 @@
-class_name PlayerDeck extends Node2D
+class_name PlayerDeck extends DeckBase
 
-@onready var _cardManager : CardManager = %cardManager
-@onready var _player_hand : PlayerHand = %PlayerHand
-@onready var _deck : PlayerDeck = %Deck
-
-
-var player_deck : Array[String] = ["Knight", "Archer", "Knight", "Demon", "Soldier", "Soldier", "Soldier", "Tornado"]
-var card_database_reference : Script
-var drawn_card_this_turn : bool = false
-
-const CARD_SCENE_PATH : String = "res://Duel/Scenes/card.tscn"
-const CARD_DRAW_SPEED : float = 0.2
-const STARTING_HAND_SIZE : int = 5
-
-
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	player_deck.shuffle()
-	_deck.get_node("RichTextLabel").set_deferred("text", str(player_deck.size()))
-	
-	card_database_reference = preload("res://card_database.gd")
-	
-	for i: int in range(STARTING_HAND_SIZE):
-		draw_card()
-		drawn_card_this_turn = false
-	drawn_card_this_turn = true
-
-
-
-
-func draw_card() -> void:
-	if drawn_card_this_turn:
-		return
-	drawn_card_this_turn = true
-	var card_drawn_name : String = player_deck[0]
-	player_deck.erase(card_drawn_name)
-	_deck.get_node("RichTextLabel").set_deferred("text", str(player_deck.size()))
-	
-	if player_deck.size() == 0:
-		_deck.get_node("Area2D/CollisionShape2D").set_deferred("disabled", true)
-		_deck.get_node("Sprite2D").set_deferred("visible", false)
-		_deck.get_node("RichTextLabel").set_deferred("visible", false)
-
-	
-	
-	var card_scene : PackedScene = preload(CARD_SCENE_PATH)
-	var new_card : Card= card_scene.instantiate()
-	var card_image_path : String = "res://Assets/CardImages/" +card_drawn_name+ ".jpeg"
-	new_card.get_node("Control/TextureRect").texture = load(card_image_path)
-	new_card.card_type = card_database_reference.CARDS[card_drawn_name][2]
-	
-	if new_card.card_type == "Monster":
-		new_card.health = card_database_reference.CARDS[card_drawn_name][1]
-		new_card.attack = card_database_reference.CARDS[card_drawn_name][0]
-		new_card.get_node("Attack").text = str(new_card.attack)
-		new_card.get_node("Health").text = str(new_card.health)
-	else:
-		new_card.get_node("Attack").visible = false
-		new_card.get_node("Health").visible = false
-		
-	var new_card_ability_script_path : Variant = card_database_reference.CARDS[card_drawn_name][3]
-	if new_card_ability_script_path:
-		new_card.ability_script = load(new_card_ability_script_path).new()
-		new_card.get_node("Ability").text = card_database_reference.CARDS[card_drawn_name][4]
-	else:
-		new_card.get_node("Ability").visible = false
-
-		
-
-	_cardManager.add_child(new_card)
-	new_card.name = "Card"
-	_player_hand.add_card_to_hand(new_card, CARD_DRAW_SPEED)
-	new_card.get_node("AnimationPlayer").play("card_flip")
-		
-		
-func reset_drawn() -> void:
-	drawn_card_this_turn = false
+	hand = %PlayerHand
+	deck_visual = %Deck
+	card_names = ["Knight", "Archer", "Knight", "Demon", "Soldier", "Soldier", "Soldier", "Tornado"]
+	card_scene_path = "res://Duel/Scenes/card.tscn"
+	starting_hand_size = 5
+	card_draw_speed = 0.2
+	limit_one_draw_per_turn = true
+	disable_when_empty = true
+	play_flip_animation = true
+	super._ready()

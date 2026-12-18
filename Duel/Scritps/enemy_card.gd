@@ -1,7 +1,5 @@
-class_name EnemyCard extends Node2D
+class_name EnemyCard extends CardBase
 
-var starting_position: Vector2 = Vector2.ZERO
-var card_type : String
-var card_slot_card_is_in
-var health : int 
-var attack : int 
+# Sem sinais de hover, sem lógica de mouse.
+# Tudo o que é comum já vem de CardBase.
+# Se no futuro o oponente precisar de comportamento específico, adiciona aqui.

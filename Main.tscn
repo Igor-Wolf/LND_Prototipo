@@ -43,10 +43,13 @@ script = ExtResource("1_uu6xs")
 [node name="PlayerHand" type="Node2D" parent="." unique_id=675589001]
 unique_name_in_owner = true
 script = ExtResource("3_cm0pq")
+HAND_Y_POSITION = 955
 
 [node name="EnemyHand" type="Node2D" parent="." unique_id=701750599]
 unique_name_in_owner = true
 script = ExtResource("4_20pc6")
+HAND_Y_POSITION = -30
+hand_direction = -1
 
 [node name="InputManager" type="Node2D" parent="." unique_id=563131320]
 unique_name_in_owner = true
@@ -175,7 +178,7 @@ offset_right = 470.0
 offset_bottom = 481.0
 text = "End Turn"
 
-[node name="Battlemanager" type="Node" parent="." unique_id=159547778]
+[node name="BattleManager" type="Node" parent="." unique_id=159547778]
 unique_name_in_owner = true
 script = ExtResource("9_03owx")
 
@@ -232,4 +235,4 @@ size_flags_horizontal = 4
 texture = ExtResource("13_c6i3y")
 stretch_mode = 6
 
-[connection signal="pressed" from="EndTurnButton" to="Battlemanager" method="_on_end_turn_button_pressed"]
+[connection signal="pressed" from="EndTurnButton" to="BattleManager" method="_on_end_turn_button_pressed"]

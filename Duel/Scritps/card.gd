@@ -1,27 +1,26 @@
-class_name Card extends Node2D
+class_name Card extends CardBase
 
 signal hovered
 signal hovered_off
 
 
-var starting_position : Vector2 = Vector2.ZERO
-var card_slot_card_is_in
-var card_type : String
-var health : int
-var attack : int
-var defeated : bool = false
-var ability_script : Node
-
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	#All cards must be a child of CardManager or this will error
-	get_parent().connect_card_signals(self)
+	# Não assume mais que o pai é CardManager.
+	# Quem instancia a carta deve conectar os sinais, ex:
+	#   card.connect("hovered", manager.on_hovered_over_card)
+	pass
 
 
-func _on_area_2d_mouse_entered() ->void:
+func _on_area_2d_mouse_entered() -> void:
 	emit_signal("hovered", self)
 
 
-func _on_area_2d_mouse_exited() ->void:
-		emit_signal("hovered_off", self)
+func _on_area_2d_mouse_exited() -> void:
+	emit_signal("hovered_off", self)
+
+
+# Método opcional para conectar a um gerenciador que tenha connect_card_signals
+func connect_to_manager(manager: Object) -> void:
+	if manager.has_method("connect_card_signals"):
+		manager.connect_card_signals(self)
