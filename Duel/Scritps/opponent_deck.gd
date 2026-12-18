@@ -3,7 +3,7 @@ class_name OpponentDeck extends DeckBase
 func _ready() -> void:
 	hand = %EnemyHand
 	deck_visual = self
-	card_names = ["Knight", "Archer", "Knight", "Demon", "Soldier", "Soldier", "Soldier"]
+	card_names = ["Knight", "Archer", "Knight", "Demon", "Soldier", "Soldier", "Soldier", "Tornado"]
 	card_scene_path = "res://Duel/Scenes/enemyCard.tscn"
 	starting_hand_size = 5
 	card_draw_speed = 0.2

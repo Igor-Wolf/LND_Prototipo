@@ -10,8 +10,10 @@ var card_slot_card_is_in: Node2D = null
 var card_type: String = ""
 var health: int = 0
 var attack: int = 0
+var mana_cost: int =0
 var defeated: bool = false
 var ability_script: Node = null
+var card_name : String = ""
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

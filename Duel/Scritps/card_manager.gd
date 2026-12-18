@@ -12,7 +12,7 @@ const HOVER_SCALE = Vector2(CARD_BIGGER_SCALE, CARD_BIGGER_SCALE)
 const NORMAL_SCALE = Vector2(DEFAULT_CARD_SCALE, DEFAULT_CARD_SCALE)
 const CARD_SMALER_SCALE = 0.6
 
-var played_monster_card_this_turn = false
+# var played_monster_card_this_turn = false
 var screen_size
 var card_being_dragged : CardBase = null
 var is_hovering_on_card = false
@@ -83,13 +83,14 @@ func finish_drag():
 
 		if card_slot_found and not card_slot_found.card_in_slot:
 			if card_being_dragged.card_type == card_slot_found.card_slot_type:
-				if card.card_type == "Monster" && played_monster_card_this_turn:
+				# --- VERIFICAÇÃO DE MANA (JOGADOR) ---
+				if not _battle_manager.can_afford(card.mana_cost, CardBase.Side.PLAYER):
+					# Não tem mana suficiente, devolve para a mão
 					_player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
 					card_being_dragged = null
 					return
 				
 				_player_hand_reference.remove_card_from_hand(card_being_dragged)
-				# Carta colocada em um slot vazio
 				card.position = card_slot_found.position
 				card_slot_found.card_in_slot = true
 				card.z_index = 1
@@ -100,7 +101,9 @@ func finish_drag():
 				
 				if card_being_dragged.card_type == "Monster":
 					_battle_manager.player_cards_on_battlefield.append(card)
-					played_monster_card_this_turn = true
+				
+				# --- GASTA MANA ---
+				_battle_manager.spend_mana(card.mana_cost, CardBase.Side.PLAYER)
 				
 				if card_being_dragged.ability_script:
 					card_being_dragged.ability_script.trigger_ability(card_being_dragged, "card_placed")
@@ -199,6 +202,3 @@ func get_card_with_highest_z_index(cards: Array[Dictionary]):
 			highest_z_card = current_card
 			highest_z_index = current_card.z_index
 	return highest_z_card
-
-func reset_played_monster() -> void:
-	played_monster_card_this_turn = false

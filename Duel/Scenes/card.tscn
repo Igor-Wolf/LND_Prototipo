@@ -99,6 +99,18 @@ tracks/6/keys = {
 "update": 0,
 "values": [Vector2(1, 1)]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Mana:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_bnspj"]
 resource_name = "card_flip"
@@ -187,6 +199,18 @@ tracks/6/keys = {
 "update": 0,
 "values": [Vector2(0.05, 1), Vector2(1, 1)]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Mana:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xnv4g"]
 _data = {
@@ -245,7 +269,7 @@ offset_bottom = 1324.0
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("4_xnv4g")
 
-[node name="HealthIndicator2" type="TextureRect" parent="CardImage/CardIndicator" unique_id=612817377]
+[node name="AttackIndicator" type="TextureRect" parent="CardImage/CardIndicator" unique_id=612817377]
 layout_mode = 0
 offset_left = -440.0
 offset_top = 320.0
@@ -254,7 +278,8 @@ offset_bottom = 1344.0
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("5_u5wvb")
 
-[node name="AttackIndicator" type="TextureRect" parent="CardImage/CardIndicator" unique_id=94106628]
+[node name="ManaIndicator" type="TextureRect" parent="CardImage/CardIndicator" unique_id=94106628]
+modulate = Color(1, 1, 1, 0.87058824)
 layout_mode = 0
 offset_left = 426.84863
 offset_top = -335.0
@@ -269,6 +294,7 @@ scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_eumee")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=382009005]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=129460048]
 position = Vector2(-1.5, -2)
@@ -289,10 +315,22 @@ vertical_alignment = 1
 [node name="Health" type="RichTextLabel" parent="." unique_id=363714022]
 unique_name_in_owner = true
 modulate = Color(0, 0, 0, 0)
-offset_left = 46.250004
-offset_top = 82.499985
-offset_right = 86.25
-offset_bottom = 122.499985
+offset_left = 46.70999
+offset_top = 82.5
+offset_right = 86.71001
+offset_bottom = 122.5
+scale = Vector2(1.5, 1.5)
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mana" type="RichTextLabel" parent="." unique_id=859612834]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 0)
+offset_left = 43.749992
+offset_top = -140.5
+offset_right = 83.74999
+offset_bottom = -100.5
 scale = Vector2(1.5, 1.5)
 text = "0"
 horizontal_alignment = 1

@@ -7,4 +7,5 @@
 script = ExtResource("1_mvk5x")
 
 [node name="CardSlotImage" type="Sprite2D" parent="." unique_id=1353903254]
+z_index = -8
 texture = ExtResource("2_bblup")

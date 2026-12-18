@@ -5,7 +5,7 @@ func play_turn(battle_manager) -> void:
 	# Executa o turno completo do oponente
 	pass
 
-func choose_card_to_play(hand: Array[CardBase], empty_slots: Array) -> CardBase:
+func choose_card_to_play(hand: Array[CardBase], empty_monster_slots: Array, empty_magic_slots: Array) -> CardBase:
 	# Escolhe qual carta jogar na mesa. Retorna null se não jogar nenhuma.
 	return null
 

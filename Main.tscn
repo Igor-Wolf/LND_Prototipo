@@ -195,11 +195,29 @@ offset_bottom = 710.0
 scale = Vector2(2, 2)
 text = "0"
 
+[node name="PlayerMana" type="RichTextLabel" parent="." unique_id=1185758369]
+unique_name_in_owner = true
+offset_left = 250.0
+offset_top = 670.0
+offset_right = 290.0
+offset_bottom = 710.0
+scale = Vector2(2, 2)
+text = "0"
+
 [node name="OpponentHealth" type="RichTextLabel" parent="." unique_id=339493931]
 unique_name_in_owner = true
 offset_left = 130.0
 offset_top = 430.0
 offset_right = 170.0
+offset_bottom = 470.0
+scale = Vector2(2, 2)
+text = "0"
+
+[node name="OpponentMana" type="RichTextLabel" parent="." unique_id=1492750612]
+unique_name_in_owner = true
+offset_left = 250.0
+offset_top = 430.0
+offset_right = 290.0
 offset_bottom = 470.0
 scale = Vector2(2, 2)
 text = "0"

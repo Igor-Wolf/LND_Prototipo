@@ -11,7 +11,9 @@ func trigger_ability(card_with_ability, trigger_event) -> void:
 	
 	await EventBus.wait(1)
 	
-	EventBus.emit_signal("direct_damage_to_hero", ARROW_DAMAGE, CardBase.Side.OPPONENT)
+	# Dano no lado oposto ao dono da carta
+	var target_side = CardBase.Side.OPPONENT if card_with_ability.side == CardBase.Side.PLAYER else CardBase.Side.PLAYER
+	EventBus.emit_signal("direct_damage_to_hero", ARROW_DAMAGE, target_side)
 	
 	await EventBus.wait(1)
 	

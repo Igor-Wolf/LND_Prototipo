@@ -70,6 +70,12 @@ func draw_card() -> void:
 
 	# --- Dados da carta ---
 	new_card.card_type = card_database_reference.CARDS[card_drawn_name][2]
+	new_card.mana_cost = card_database_reference.CARDS[card_drawn_name][5]
+	new_card.card_name = card_drawn_name
+	print("Carta: ", card_drawn_name, " | Mana Cost: ", new_card.mana_cost)
+	
+	var mana_cost_node = new_card.get_node_or_null("Mana")
+	mana_cost_node.text = str(new_card.mana_cost)
 
 	if new_card.card_type == "Monster":
 		new_card.health = card_database_reference.CARDS[card_drawn_name][1]
@@ -84,10 +90,14 @@ func draw_card() -> void:
 	else:
 		var attack_node = new_card.get_node_or_null("Attack")
 		var health_node = new_card.get_node_or_null("Health")
+		var attack_node_indicator = new_card.get_node_or_null("CardImage/CardIndicator/AttackIndicator")
+		var health_node_indicator = new_card.get_node_or_null("CardImage/CardIndicator/HealthIndicator")
 		if attack_node:
 			attack_node.visible = false
+			attack_node_indicator.visible = false
 		if health_node:
 			health_node.visible = false
+			health_node_indicator.visible = false
 
 	# --- Habilidade ---
 	var new_card_ability_script_path : Variant = card_database_reference.CARDS[card_drawn_name][3]

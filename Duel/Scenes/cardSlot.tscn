@@ -10,6 +10,7 @@ size = Vector2(180, 264)
 script = ExtResource("1_4kaac")
 
 [node name="CardSlotImage" type="Sprite2D" parent="." unique_id=1353903254]
+z_index = -8
 texture = ExtResource("1_kf1f5")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1151762675]

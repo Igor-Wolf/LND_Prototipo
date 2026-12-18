@@ -12,7 +12,8 @@ func trigger_ability(card_with_ability, trigger_event) -> void:
 	await EventBus.wait(1)
 	
 	# Pede ao BattleManager para aplicar dano em campo e destruir o próprio tornado
-	EventBus.emit_signal("field_damage_requested", TORNADO_DAMAGE, CardBase.Side.OPPONENT, card_with_ability, true)	
+	var target_side = CardBase.Side.PLAYER if card_with_ability.side == CardBase.Side.OPPONENT else CardBase.Side.OPPONENT
+	EventBus.emit_signal("field_damage_requested", TORNADO_DAMAGE, target_side, card_with_ability, true)
 	await EventBus.wait(1)
 	
 	EventBus.emit_signal("end_turn_button_changed", true)
